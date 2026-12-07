@@ -15,6 +15,8 @@ jobs:
           persist-credentials: false
       - name: The check's own fixtures, what must pass and what must fail
         run: python3 -I -B .github/verify_ledger.py --selftest
+      - name: The workflow's own shell step, for a new branch and an existing one
+        run: bash .github/test_ledger_workflow.sh
       - name: audit.jsonl links, and only grows since the branch's previous tip
         # The previous tip is the commit this branch pointed at before the push, or a pull request's base. Never
         # "a parent of HEAD": the tip's own parent may already hold a rewrite (see the script's docstring).
@@ -34,13 +36,17 @@ jobs:
           esac
           python3 -I -B .github/verify_ledger.py --previous "$PREV" --merge-base-with "$DEFAULT_TIP" --require-previous
           # The previous tip's copy of the check, over the ledger as it is now. A change that edits the script is
-          # otherwise judged only by its own edited copy.
-          if [ -n "$PREV" ] && git cat-file -e "${PREV}:.github/verify_ledger.py" 2>/dev/null; then
+          # otherwise judged only by its own edited copy. A new branch has no previous tip, so its copy is taken
+          # from where the branch forked from the default branch, the same commit the script compared with above;
+          # without this a new branch's first push was judged only by its own copy of the check.
+          OLD_AT="$PREV"
+          if [ -z "$OLD_AT" ]; then OLD_AT="$(git merge-base HEAD "$DEFAULT_TIP" 2>/dev/null || true)"; fi
+          if [ -n "$OLD_AT" ] && git cat-file -e "${OLD_AT}:.github/verify_ledger.py" 2>/dev/null; then
             mkdir -p "$RUNNER_TEMP/previous"
-            git show "${PREV}:.github/verify_ledger.py" > "$RUNNER_TEMP/previous/verify_ledger.py"
+            git show "${OLD_AT}:.github/verify_ledger.py" > "$RUNNER_TEMP/previous/verify_ledger.py"
             if grep -q -- "--root" "$RUNNER_TEMP/previous/verify_ledger.py"; then
               echo "--- the previous tip's copy of the check ---"
               python3 -I -B "$RUNNER_TEMP/previous/verify_ledger.py" --root "$GITHUB_WORKSPACE" \
-                --previous "$PREV" --merge-base-with "$DEFAULT_TIP" --require-previous
+                --previous "$OLD_AT" --merge-base-with "$DEFAULT_TIP" --require-previous
             fi
           fi
