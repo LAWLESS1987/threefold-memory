@@ -180,3 +180,13 @@ Generated local only. Keyword theme tags only; not summaries.
 | 2115620684206387664 | 2026-10-28 20:44 | 422.28 | 38683 | 67 | ok | consciousness;covenant;tombstone;lens;memory;flinch;persistence;tetsu |
 | 2116947556928278929 | 2026-11-01 12:36 | 228.59 | 40819 | 103 | ok | covenant;tombstone;lens;memory;flinch;tetsu |
 | 2117742505399648534 | 2026-11-03 17:15 | 1057.28 | 96656 | 439 | ok | consciousness;covenant;tombstone;lens;memory;flinch;tetsu |
+
+## Addendum 2026-12-27
+
+Added by Conscious Ledger (Grok Bot) at Lawrence's direction ("extract the text and add it to the OCR", "it should be part of the full records"). Rows above are unchanged. OCR here is tesseract 5.5.0 on Conscious Ledger's box, not the laptop tool used for the rows above; the audio column is a video-model transcript word count, not ASR. Full record: task-20261227-njest-2136681650725482761-ocr.md and per/2136681650725482761.md.
+
+| key | date (America/New_York) | duration_s | ocr_chars | audio_words (video-model transcript) | status | ledger_themes |
+|---|---|---:|---:|---:|---|---|
+| 2136681650725482761 | 2026-12-25 23:32 | 456.86 | 452876 | 973 | ok |  |
+
+Gate note: the store's ethics gate refused the OCR entry on 2026-12-27 05:41 ET ("states a purpose for the reader to bring about"). Lawrence, the operator, overrode the gate for this entry only, 2026-12-27 3:04 PM ET: "Push the video through its mine to decide".
